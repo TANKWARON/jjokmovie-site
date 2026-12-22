@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계정 및 데이터 삭제 안내 — 쪽무비</title>
+<meta name="description" content="쪽무비 계정과 데이터를 삭제하는 방법 — 앱 내 계정 삭제, 이메일 요청 절차, 삭제 항목과 보관 예외, 처리 기간 7영업일 이내.">
+<meta name="theme-color" content="#FFF9F0">
+<link rel="icon" type="image/png" href="assets/app_icon_512.png">
+<style>
+  :root{
+    --cream:#fff9f0;--paper:#fffdf9;--ink:#33211a;--soft:#6f5648;
+    --coral:#e8604c;--coral-d:#c4452f;--gold:#eaa33d;--line:#f0dfcb;
+    --shadow:0 18px 50px rgba(107,62,26,.11);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;color:var(--ink);background:var(--cream);
+    font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(680px 420px at 8% -4%, rgba(255,205,152,.36), transparent 62%),
+      radial-gradient(620px 400px at 96% 12%, rgba(255,170,146,.26), transparent 62%);
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--coral-d);text-underline-offset:2px}
+  .wrap{width:min(820px,100% - 36px);margin-inline:auto}
+
+  .site-header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,249,240,.88);
+    -webkit-backdrop-filter:saturate(1.2) blur(12px);backdrop-filter:saturate(1.2) blur(12px);
+    border-bottom:1px solid rgba(240,223,203,.8);
+  }
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+  .brand img{width:32px;height:32px;border-radius:9px;box-shadow:0 3px 10px rgba(200,100,40,.25)}
+  .nav-links{display:flex;gap:16px;font-size:14px;font-weight:700}
+  .nav-links a{color:var(--soft);text-decoration:none;padding:6px 0}
+  .nav-links a:hover,.nav-links a[aria-current]{color:var(--coral-d)}
+  @media (max-width:520px){ .nav-links a.hide-sm{display:none} }
+
+  .doc-head{padding:30px 0 4px}
+  .eyebrow{display:block;font-size:12.5px;font-weight:800;color:var(--coral);letter-spacing:.08em;margin-bottom:8px}
+  h1{font-size:clamp(27px,6vw,38px);line-height:1.25;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+  .doc-meta{font-size:14px;color:var(--soft);margin:0 0 18px}
+
+  .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+  @media (max-width:600px){.summary-grid{grid-template-columns:1fr}}
+  .summary{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(120,70,30,.05)}
+  .summary b{display:block;font-size:12.5px;color:var(--soft);font-weight:700;letter-spacing:.02em}
+  .summary span{display:block;font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.4;margin-top:2px}
+
+  .doc{
+    background:var(--paper);border:1px solid var(--line);border-radius:26px;
+    padding:clamp(20px,4.6vw,40px);box-shadow:var(--shadow);margin:8px 0 34px;
+  }
+  .doc section{scroll-margin-top:76px}
+  .doc section + section{margin-top:28px;padding-top:22px;border-top:1px solid #f4e7d6}
+  .doc h2{font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;display:flex;gap:9px;align-items:baseline}
+  .doc h2 .n{color:var(--coral);font-size:14px;font-weight:800;flex:none}
+  .doc h3{font-size:15.5px;margin:18px 0 6px}
+  .doc p,.doc li{font-size:14.5px;color:#4b3b33;margin:6px 0}
+  .doc ul,.doc ol{padding-left:20px;margin:8px 0}
+  .doc li{margin:5px 0}
+  .doc strong{color:var(--ink)}
+
+  .method{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:14px 0;
+  }
+  .method.recommend{border:2px solid var(--coral);box-shadow:0 10px 26px rgba(226,86,61,.10)}
+  .method-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+  .method-head h3{margin:0;font-size:17px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--coral);border-radius:999px;padding:2px 10px}
+  .tag.gray{background:#e9d8c4;color:#7a5c45}
+  .method ol{padding-left:22px;margin:8px 0 4px}
+  .method ol li{padding-left:2px}
+  .kbd{
+    display:inline-block;font-size:12.5px;font-weight:800;color:#7a4d2f;background:#fbf1e4;
+    border:1px solid #eedcc6;border-radius:7px;padding:1px 7px;margin:0 1px;
+  }
+  .mail-box{
+    background:#fbf6ef;border:1px dashed #dfcab2;border-radius:14px;padding:12px 14px;margin:10px 0 4px;font-size:13.5px;line-height:1.7;
+  }
+  .mail-box b{display:inline-block;min-width:64px;color:var(--soft);font-size:12.5px}
+
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px;line-height:1.6}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #f3e6d5;vertical-align:top}
+  th{background:#fbf1e4;font-weight:800;color:var(--ink);white-space:nowrap;font-size:13px}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:700;color:var(--ink)}
+  .note{background:#fff7e8;border:1px solid #f4e1c0;border-radius:14px;padding:13px 16px;font-size:13.5px;color:#6b4a2e;margin:12px 0}
+  .note.red{background:#fff1ee;border-color:#f6cfc7;color:#8a3a2a}
+  .note.blue{background:#f1f8fc;border-color:#d3e7f3;color:#2c5d7c}
+
+  .site-footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--soft);font-size:13.5px}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
+  .footer-links a{color:var(--ink);font-weight:800;text-decoration:none;border-bottom:1px solid #e3cfb8;padding-bottom:1px}
+  .site-footer p{margin:4px 0}
+  .site-footer .fine{font-size:12.5px;color:#8a7466}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="쪽무비 홈">
+      <img src="assets/app_icon_512.png" alt="" width="32" height="32">
+      <span>쪽무비</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="account-deletion.html" aria-current="page">계정 삭제</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-head">
+    <span class="eyebrow">ACCOUNT &amp; DATA DELETION</span>
+    <h1>계정 및 데이터 삭제 안내</h1>
+    <p class="doc-meta">쪽무비 계정과 데이터를 삭제하는 방법을 안내합니다. <b>시행일 2026년 12월 22일</b> · 문의 <a href="mailto:psw850305@gmail.com">psw850305@gmail.com</a></p>
+  </div>
+
+  <div class="summary-grid" aria-label="핵심 요약">
+    <div class="summary"><b>처리 기간</b><span>접수 후 7영업일 이내</span></div>
+    <div class="summary"><b>삭제 범위</b><span>계정 · 원본 · 완성본 · 복제 목소리</span></div>
+    <div class="summary"><b>보관 예외</b><span>법령상 결제 기록 5년</span></div>
+  </div>
+
+  <article class="doc">
+    <p>쪽무비 계정과 데이터는 <strong>앱 안에서 직접 삭제</strong>하거나 <strong>이메일로 삭제 요청</strong>할 수 있습니다. 앱을 이미 지웠거나 로그인이 어려운 경우에도 이메일로 요청할 수 있어요.</p>
+
+    <section id="app">
+      <h2><span class="n">01</span>앱에서 직접 삭제하기 <span class="tag">권장</span></h2>
+      <div class="method recommend">
+        <div class="method-head"><h3>쪽무비 앱 · 계정 삭제</h3></div>
+        <ol>
+          <li>쪽무비 앱을 열고 <strong>Google 계정으로 로그인</strong>합니다.</li>
+          <li>홈 화면 오른쪽 위의 <strong>계정 메뉴</strong>(이름과 크레딧이 함께 적힌 배지) 를 탭합니다.</li>
+          <li>계정 시트에서 <span class="kbd">계정 삭제</span>를 선택합니다.</li>
+          <li>삭제 안내(삭제되는 항목·보관되는 항목)를 확인한 뒤 <strong>삭제</strong>를 눌러 요청을 완료합니다.</li>
+        </ol>
+        <p>요청되면 계정과 데이터가 삭제 대기 상태가 되고, 지체 없이(늦어도 7영업일 이내) 처리합니다. 처리 결과는 가입한 이메일로 알려 드립니다.</p>
+      </div>
+      <div class="note">앱에서 계정 메뉴가 보이지 않거나 로그인이 안 된다면, 아래 <a href="#email">이메일 요청</a>을 이용해 주세요.</div>
+    </section>
+
+    <section id="email">
+      <h2><span class="n">02</span>이메일로 삭제 요청하기</h2>
+      <div class="method">
+        <div class="method-head"><h3>가입한 이메일에서 보내기</h3><span class="tag gray">앱 로그인 불가 시</span></div>
+        <ol>
+          <li>가입에 사용한 Google 계정 이메일 주소로 <a href="mailto:psw850305@gmail.com?subject=%5B%EC%AA%BD%EB%AC%B4%EB%B9%84%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">psw850305@gmail.com</a>에 메일을 보냅니다.</li>
+          <li>아래 내용을 적어 주세요.</li>
+        </ol>
+        <div class="mail-box">
+          <div><b>제목</b> [쪽무비] 계정 삭제 요청</div>
+          <div><b>본문</b> 가입한 Google 계정 이메일 · 앱에서 쓰는 이름(선택) · “계정과 모든 데이터를 삭제해 주세요.”</div>
+        </div>
+        <p>본인 확인을 위해 가입한 이메일 주소로 확인 메일을 보낼 수 있습니다. 확인되면 <strong>7영업일 이내</strong>에 처리하고 결과를 회신해 드립니다. 아동 계정은 보호자(법정대리인)가 대신 요청할 수 있습니다.</p>
+      </div>
+      <div class="note blue">구독 중인 경우 — Google Play의 정기 결제는 계정 삭제만으로 자동 해지되지 않을 수 있어요. Google Play 앱 → 프로필 → <strong>결제 및 정기 결제 → 정기 결제</strong>에서 먼저 해지해 주세요.</div>
+    </section>
+
+    <section id="deleted">
+      <h2><span class="n">03</span>삭제되는 항목</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>구분</th><th>삭제되는 데이터</th><th>삭제 시점</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>계정 정보</td>
+              <td>Google 로그인 이메일 주소, 사용자 고유 식별자(UID)</td>
+              <td>요청 접수 후 7영업일 이내</td>
+            </tr>
+            <tr>
+              <td>업로드 콘텐츠</td>
+              <td>업로드한 그림책 쪽·사진, 그림책 PDF에서 변환된 이미지, 대본 텍스트</td>
+              <td>24시간 이내 파기</td>
+            </tr>
+            <tr>
+              <td>제작 결과물</td>
+              <td>제작 중간 재료(키프레임·클립 등), 완성본(가로 영상·9:16 영상·음성 트랙·썸네일)</td>
+              <td>24시간 이내 파기</td>
+            </tr>
+            <tr>
+              <td>음성 데이터</td>
+              <td>목소리 복제 원본 녹음, 복제된 목소리(합성 서비스의 보이스 슬롯 포함)</td>
+              <td>요청 즉시 ~ 24시간 이내</td>
+            </tr>
+            <tr>
+              <td>이용 정보</td>
+              <td>프로젝트·제작 기록, 이용 내역, 보유 크레딧</td>
+              <td>요청 접수 후 7영업일 이내</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note red">계정 삭제는 <strong>되돌릴 수 없어요.</strong> 삭제한 작품·완성본·복제 목소리·남은 크레딧은 복구할 수 없습니다. 진행 중인 제작이 있다면 함께 취소·정리됩니다.</div>
+    </section>
+
+    <section id="kept">
+      <h2><span class="n">04</span>삭제 후에도 보관되는 항목(법령 등에 따른 예외)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>보관 항목</th><th>보관 기간</th><th>근거·목적</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>결제·환불 기록<br>(구매 토큰, 주문번호, 상품, 금액, 일시)</td>
+              <td>5년</td>
+              <td>「전자상거래 등에서의 소비자보호에 관한 법률」 등 관련 법령에 따른 거래 기록 보관</td>
+            </tr>
+            <tr>
+              <td>음성 복제 동의 기록<br>(동의 시각, 문구 버전 등)</td>
+              <td>계정 삭제 후 최대 3년</td>
+              <td>분쟁 대응 및 동의 확인</td>
+            </tr>
+            <tr>
+              <td>부정 이용 방지 기록<br>(환불 악용·중복 체험 차단)</td>
+              <td>목적 달성 시까지</td>
+              <td>서비스 안전과 부정 이용 방지</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>위 항목은 관계 법령에 따라 보관하며, <strong>다른 목적으로 이용하지 않습니다.</strong> 보관 기간이 지나면 지체 없이 파기합니다.</p>
+    </section>
+
+    <section id="period">
+      <h2><span class="n">05</span>처리 기간 및 결과 안내</h2>
+      <ul>
+        <li>요청 접수 후 <strong>지체 없이, 늦어도 7영업일 이내</strong> 처리합니다.</li>
+        <li>업로드 원본·중간 재료·완성본 파일은 요청 확인 후 <strong>24시간 이내</strong> 저장소에서 파기합니다.</li>
+        <li>처리 결과는 가입한 이메일로 알려 드립니다.</li>
+        <li>법정대리인의 아동 데이터 삭제 요청도 같은 절차로 처리합니다.</li>
+      </ul>
+    </section>
+
+    <section id="more">
+      <h2><span class="n">06</span>더 알아보기</h2>
+      <ul>
+        <li><a href="privacy.html">개인정보처리방침 전체 보기</a> — 수집 항목, 이용 목적, 처리 위탁, 아동 사진 보호</li>
+        <li>문의: <a href="mailto:psw850305@gmail.com">psw850305@gmail.com</a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-links" aria-label="약관 및 안내">
+      <a href="index.html">홈</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="account-deletion.html">계정 및 데이터 삭제</a>
+    </nav>
+    <p>쪽무비 · 문의 <a href="mailto:psw850305@gmail.com">psw850305@gmail.com</a></p>
+    <p class="fine">© 2026 쪽무비. 이 안내는 2026년 12월 22일부터 적용합니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
