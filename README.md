@@ -1,4 +1,4 @@
-# 쪽무비 공개 웹페이지 (`docs/`) — GitHub Pages 켜는 방법
+# 숨결컷 공개 웹페이지 (`docs/`) — 공개 주소와 Play Console 입력값
 
 Google Play 제출에 필요한 **무료 공개 페이지 3종**과 스토어 그래픽 자산입니다. 외부 CDN·폰트·스크립트 요청이 **0건**이라 오프라인에서도 그대로 열립니다.
 
@@ -14,29 +14,18 @@ Google Play 제출에 필요한 **무료 공개 페이지 3종**과 스토어 �
 
 ---
 
-## 1. GitHub Pages 켜기 (10초)
+## 1. 공개 주소 (`TANKWARON/jjokmovie-site` · GitHub Pages 켜짐)
 
-저장소 **`TANKWARON/TANK-WARON`** → **Settings** → 왼쪽 **Pages** →
+공개 웹페이지 3종은 공개 저장소 **`TANKWARON/jjokmovie-site`**의 `main`(루트)에서 GitHub Pages로 바로 서비스됩니다.
+`jjokmovie_app/docs/`의 내용을 고친 뒤에는 같은 파일을 `jjokmovie-site` 저장소 `main`에도 복사해 푸시하면 1~2분 안에 반영됩니다.
 
-- **Build and deployment**
-  - **Source**: `Deploy from a branch`
-  - **Branch**: `main` · 폴더 **`/docs`** → **Save**
-
-1~2분 뒤 아래 주소가 열립니다.
-
-- 랜딩: `https://tankwaron.github.io/TANK-WARON/`
-- 개인정보처리방침: `https://tankwaron.github.io/TANK-WARON/privacy.html`
-- 계정 및 데이터 삭제: `https://tankwaron.github.io/TANK-WARON/account-deletion.html`
-
-> ⚠️ **저장소가 현재 `PRIVATE`입니다.** GitHub Free 요금제에서는 **private 저장소에 GitHub Pages를 켤 수 없습니다**(GitHub Pro 이상 필요). 켜는 방법은 둘 중 하나:
-> 1. 저장소를 **Public**으로 전환 — Settings → General → Danger Zone → Change visibility (코드·문서가 공개되므로 비밀값이 없는지 먼저 확인)
-> 2. 또는 GitHub Pro로 업그레이드해 private 저장소에서 Pages 사용
->
-> 당장 공개 저장소로 바꾸기 어렵다면, 같은 HTML 파일을 **Google Sites**나 **Notion 공개 페이지**에 그대로 올려 URL을 받아도 Play Console 심사는 통과합니다. (Google Sites는 HTML 파일을 직접 올릴 수 없어 본문을 붙여 넣거나, 공개 저장소 하나를 따로 만드는 방법이 가장 간단합니다.)
+- 랜딩: `https://tankwaron.github.io/jjokmovie-site/`
+- 개인정보처리방침: `https://tankwaron.github.io/jjokmovie-site/privacy.html`
+- 계정 및 데이터 삭제: `https://tankwaron.github.io/jjokmovie-site/account-deletion.html`
 
 ### 주소가 바뀌면 고칠 곳
 
-GitHub Pages를 켠 뒤 실제 주소가 위와 다르면, `STORE_LISTING_KO.md`의 URL과 Play Console 입력값만 바꾸면 됩니다. HTML 안에는 절대 주소가 없어 수정할 필요가 없습니다(모두 상대 경로).
+`STORE_LISTING_KO.md`의 URL과 Play Console 입력값만 바꾸면 됩니다. HTML 안에는 절대 주소가 없어 수정할 필요가 없습니다(모두 상대 경로).
 
 ---
 
@@ -44,8 +33,8 @@ GitHub Pages를 켠 뒤 실제 주소가 위와 다르면, `STORE_LISTING_KO.md`
 
 | Play Console 항목 | 값 |
 |---|---|
-| 개인정보처리방침 URL | `https://tankwaron.github.io/TANK-WARON/privacy.html` |
-| 데이터 삭제 요청 URL | `https://tankwaron.github.io/TANK-WARON/account-deletion.html` |
+| 개인정보처리방침 URL | `https://tankwaron.github.io/jjokmovie-site/privacy.html` |
+| 데이터 삭제 요청 URL | `https://tankwaron.github.io/jjokmovie-site/account-deletion.html` |
 | 앱 아이콘 | `docs/assets/app_icon_512.png` (512×512 PNG, 텍스트 없음) |
 | 대표 그래픽 | `docs/assets/feature_graphic_1024x500.png` (1024×500 PNG) |
 | 앱 이름·설명·데이터 보안·콘텐츠 등급 | `planning/picturebook-anime-app/STORE_LISTING_KO.md` |
