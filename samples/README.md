@@ -18,3 +18,19 @@
 - 파일명은 2026-12-22 최초 배포 때의 4개 슬롯 이름 그대로다(앱 1.0.0 `app/lib/models/samples.dart` 가 이 URL 을 고정 참조하므로 업데이트 없이 즉시 교체 반영).
 - 앱 1.0.0 에 번들된 카드 제목·부제·포스터(`app/assets/theater/*.jpg`)는 아직 옛 슬롯 내용이라 다음 앱 업데이트(`1.0.1+4`)에서 새 영상에 맞게 갱신 필요.
 - 이전 4편(동물원 13초·여행 6초·3D 산책 6초·접기 7초)은 24fps·960×548·B-frame 2 의 `타닥` 끊김 원본으로 폐기.
+
+## 카테고리별 견본 3종 + 원본 사진 4장 스트립 (2026-12-29 · 1.0.5+8)
+
+홈 화면 4개 카테고리 박스 아래 `"이렇게 만들어져요"` 안내 카드의 **`[▶ 이런 영상이 만들어져요]`** 버튼과 **`"이 사진 4장으로 만들었어요"`** 썸네일 스트립이 쓰는 견본입니다. 기존 샘플 4편(`zoo_13s` · `travel_6s` · `tankron_3d_6s` · `fold_village_7s`)은 그대로 두고 **신규 파일명으로만 추가**했습니다.
+
+| 카테고리 | 견본 영상 | 대표 썸네일(960×544) | 원본 사진 4장(320×320 JPG q80) | 길이 | 용량 |
+|---|---|---|---|---|---|
+| 일상·여행 | `cat_travel.mp4` | `cat_travel.jpg` | `cat_travel_kf1..4.jpg` | 20.07초 | 5.34MB |
+| 우리 아이 | `cat_baby.mp4` | `cat_baby.jpg` | `cat_baby_kf1..4.jpg` (하이체어→별마당→핑크헬멧→레이스보닛) | 19.67초 | 3.31MB |
+| 반려동물 | `cat_pet.mp4` | `cat_pet.jpg` | `cat_pet_kf1..4.jpg` (아기 론이→2.6s→4.6s→10.2s) | 20.20초 | 4.16MB |
+| 그림책 | (기존 `fold_village_7s.mp4` 재사용) | (앱 에셋 `fold_village_7s.jpg`) | `cat_book_kf1..4.jpg` (《접으면 가까워져요》 클린 페이지 4쪽) | 30.87초 | 7.33MB |
+
+- 견본 MP4 규격: **960×544(16의 배수) · H.264 Main@L3.1(yuv420p, B-frame 0, `-g 300`) · 30fps CFR · AAC 128k/48kHz · faststart** · 전 프레임 `© 박성우 · 탱크와 론` 워터마크.
+- 원본 마스터: `downloads/sample_{travel,baby,pet}_v1_169.mp4`(1280×720 · 30fps · HeyGen 4컷) → `scale=960:544:flags=lanczos, setsar=1, fps=30` 재인코딩(CRF 21).
+- 키프레임 썸네일: `downloads/sample_travel_kf{1..4}.png`, `attachments/2026-12-29/`의 실제 `우리 아이` 사진 4장, `scratch/cat_samples/src_frames/pet_{2,3,4}_extracted_*.png` + 아기 론이 사진, `scratch/fold_village/keyframes/kf_p03/p04/p05/p23_1920x1080.png`을 정사각 크롭 후 320×320 · JPG q80.
+- 공개 URL: `https://tankwaron.github.io/jjokmovie-site/samples/<파일명>`
