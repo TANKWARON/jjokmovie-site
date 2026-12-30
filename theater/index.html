@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17110e">
+<meta name="description" content="숨결컷 전용 그림책 극장 — 광고 없는 전편 전용 상영관. 책 한 권을 통째로 이은 전편 영상만 모아 봅니다.">
+<title>숨결컷 전용 그림책 극장 · 전편 전용 상영관</title>
+<link rel="icon" type="image/png" href="../assets/app_icon_512.png">
+<style>
+  :root{
+    --bg:#17110e;
+    --bg-2:#1f1611;
+    --card:#241a15;
+    --card-2:#2c201a;
+    --line:#3b2b23;
+    --line-soft:#4a362c;
+    --cream:#fff3e2;
+    --soft:#d6c2b0;
+    --mute:#a08a7a;
+    --coral:#ee7457;
+    --coral-d:#e2563d;
+    --gold:#eaa33d;
+    --ok:#7fc08a;
+    --radius:22px;
+    --shadow:0 22px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 620px at 50% -12%, rgba(238,116,87,.20), transparent 62%),
+      radial-gradient(820px 520px at 105% 108%, rgba(234,163,61,.12), transparent 60%),
+      linear-gradient(180deg, var(--bg-2), var(--bg) 42%);
+    color:var(--cream);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    font-size:clamp(16px,4.5vw,18.5px);
+    line-height:1.62;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  img,video{display:block;max-width:100%}
+
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 clamp(16px,5vw,32px)}
+
+  /* ── 머리말 ── */
+  .site-head{
+    position:sticky;top:0;z-index:20;
+    background:rgba(23,17,14,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(74,54,44,.55);
+  }
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.06em;letter-spacing:-.02em}
+  .brand-mark{
+    width:34px;height:34px;border-radius:12px;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,#f08a63,var(--coral-d));
+    color:#fff;font-size:.78em;
+    box-shadow:0 8px 20px rgba(226,86,61,.35);
+  }
+  .brand small{display:block;font-size:.64em;font-weight:700;color:var(--mute);letter-spacing:0;line-height:1.2}
+  .brand strong{display:block;line-height:1.2}
+  .head-link{
+    text-decoration:none;font-weight:800;font-size:.84em;color:var(--soft);
+    padding:9px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;
+  }
+  .head-link:hover{color:var(--cream);border-color:var(--line-soft)}
+
+  main{padding:clamp(20px,5vw,42px) 0 8px}
+
+  /* ── 첫 화면 히어로 ── */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.78em;font-weight:800;letter-spacing:.02em;color:var(--gold);
+    padding:6px 12px;border-radius:999px;background:rgba(234,163,61,.12);
+    border:1px solid rgba(234,163,61,.3);
+  }
+  h1{
+    margin:14px 0 8px;
+    font-size:clamp(1.75rem,7.2vw,2.9rem);
+    line-height:1.2;font-weight:900;letter-spacing:-.03em;
+  }
+  .hero p.lead{margin:0;color:var(--soft);max-width:34em}
+
+  /* ── 빈 상영관 · 안내 카드 ── */
+  .empty-card{
+    margin-top:clamp(22px,5vw,36px);
+    background:linear-gradient(180deg, var(--card-2), var(--card));
+    border:1px solid var(--line);
+    border-radius:calc(var(--radius) + 6px);
+    box-shadow:var(--shadow);
+    padding:clamp(26px,7vw,54px) clamp(18px,5vw,44px);
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .empty-card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(620px 240px at 50% 0%, rgba(238,116,87,.18), transparent 70%);
+  }
+  .empty-icon{
+    position:relative;
+    width:74px;height:74px;margin:0 auto 16px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(238,116,87,.14);
+    border:1px solid rgba(238,116,87,.35);
+    font-size:1.9em;
+  }
+  .empty-card h2{margin:0 0 10px;font-size:clamp(1.32rem,5.6vw,1.85rem);font-weight:900;letter-spacing:-.02em;line-height:1.28}
+  .empty-card p{margin:0 auto;max-width:31em;color:var(--soft)}
+  .empty-note{
+    display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+    padding:8px 14px;border-radius:999px;font-size:.8em;font-weight:800;color:var(--soft);
+    background:rgba(255,243,226,.06);border:1px solid var(--line);
+  }
+
+  /* ── 버튼 ── */
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:0 22px;border-radius:16px;
+    font-weight:800;font-size:.95em;text-decoration:none;border:1px solid transparent;
+    transition:transform .12s ease, filter .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:linear-gradient(135deg,#f08565,var(--coral-d));
+    color:#fff;box-shadow:0 12px 28px rgba(226,86,61,.34);
+  }
+  .btn-ghost{background:rgba(255,243,226,.05);border-color:var(--line-soft);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--coral)}
+  .btn-small{min-height:44px;padding:0 16px;font-size:.86em;border-radius:14px}
+
+  /* ── 상영작 선반(그리드) ── */
+  .shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:clamp(26px,6vw,40px) 0 14px;flex-wrap:wrap}
+  .shelf-head h2{margin:0;font-size:1.16em;font-weight:900;letter-spacing:-.02em}
+  .shelf-head span{font-size:.82em;color:var(--mute);font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (min-width:640px){ .grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:980px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:0 12px 30px rgba(0,0,0,.28);
+  }
+  .card-cover{position:relative;aspect-ratio:16/9;background:#0d0907}
+  .card-cover img{width:100%;height:100%;object-fit:cover}
+  .card-cover .badge{
+    position:absolute;left:12px;top:12px;
+    padding:5px 11px;border-radius:999px;font-size:.72em;font-weight:800;
+    background:rgba(0,0,0,.58);color:#fff;border:1px solid rgba(255,255,255,.14);
+  }
+  .card-cover .dur{
+    position:absolute;right:12px;bottom:12px;
+    padding:4px 10px;border-radius:10px;font-size:.74em;font-weight:800;
+    background:rgba(0,0,0,.66);color:#fff;
+  }
+  .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card-body h3{margin:0;font-size:1.06em;font-weight:900;line-height:1.34;letter-spacing:-.02em}
+  .card-body .sub{margin:0;color:var(--soft);font-size:.86em}
+  .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+
+  /* ── 전편 상영관(플레이어) ── */
+  .theater-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .back-link{
+    text-decoration:none;font-weight:800;font-size:.86em;color:var(--soft);
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;
+  }
+  .back-link:hover{color:var(--cream)}
+  .stage{
+    background:#000;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .stage video{width:100%;height:auto;aspect-ratio:16/9;background:#000}
+  .stage-note{margin:10px 2px 0;color:var(--mute);font-size:.8em}
+  .title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px}
+  .title-row h1{margin:0;font-size:clamp(1.4rem,5.8vw,2.1rem)}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 12px;border-radius:999px;font-size:.76em;font-weight:800;
+    background:rgba(255,243,226,.07);border:1px solid var(--line);color:var(--soft);
+  }
+  .pill.coral{background:rgba(238,116,87,.14);border-color:rgba(238,116,87,.36);color:#ffb39f}
+  .theater-sub{margin:0;color:var(--soft)}
+
+  .panel{
+    margin-top:20px;padding:18px 18px 20px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .panel h2{margin:0 0 12px;font-size:1em;font-weight:900;letter-spacing:-.01em}
+  .chapters{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:560px){ .chapters{grid-template-columns:1fr 1fr} }
+  .chapter{
+    display:flex;align-items:center;gap:10px;width:100%;
+    min-height:50px;padding:9px 14px;text-align:left;
+    background:var(--card-2);border:1px solid var(--line);border-radius:14px;
+    font-weight:700;font-size:.9em;line-height:1.35;
+  }
+  .chapter .num{
+    flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    background:rgba(238,116,87,.16);color:#ffb39f;font-size:.78em;font-weight:900;
+  }
+  .chapter .t{flex:1}
+  .chapter .at{flex:none;color:var(--mute);font-size:.84em;font-variant-numeric:tabular-nums}
+  .chapter.active{border-color:var(--coral);background:rgba(238,116,87,.12)}
+  .chapter.active .num{background:var(--coral);color:#fff}
+
+  .share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .url-box{
+    margin-top:12px;padding:11px 13px;border-radius:13px;
+    background:rgba(0,0,0,.28);border:1px dashed var(--line-soft);
+    color:var(--soft);font-size:.8em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    overflow-wrap:anywhere;
+  }
+
+  .other-list{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:640px){ .other-list{grid-template-columns:1fr 1fr} }
+  .other{
+    display:flex;align-items:center;gap:12px;padding:10px;text-decoration:none;
+    background:var(--card-2);border:1px solid var(--line);border-radius:16px;
+  }
+  .other:hover{border-color:var(--coral)}
+  .other img{width:88px;height:50px;object-fit:cover;border-radius:10px;flex:none;background:#0d0907}
+  .other .info{min-width:0;flex:1}
+  .other .info strong{display:block;font-size:.92em;font-weight:800;line-height:1.32}
+  .other .info span{display:block;font-size:.76em;color:var(--mute);font-weight:700}
+  .other .go{flex:none;color:#ffb39f;font-weight:900;font-size:.82em}
+
+  /* ── 개봉 예정(미공개 slug) 카드 ── */
+  .soon-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border-radius:999px;font-size:.78em;font-weight:800;
+    background:rgba(234,163,61,.14);border:1px solid rgba(234,163,61,.36);color:var(--gold);
+  }
+  .slug-chip{
+    display:inline-block;margin-top:14px;padding:6px 12px;border-radius:10px;
+    background:rgba(0,0,0,.3);border:1px dashed var(--line-soft);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8em;color:var(--soft);
+  }
+
+  /* ── 맨 아래 CTA · 바닥글 ── */
+  .bottom-cta{
+    margin:clamp(28px,7vw,48px) 0 0;padding:clamp(20px,5vw,30px);
+    background:linear-gradient(135deg, rgba(238,116,87,.16), rgba(234,163,61,.08));
+    border:1px solid rgba(238,116,87,.3);border-radius:calc(var(--radius) + 4px);
+    display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+  }
+  .bottom-cta p{margin:0;color:var(--soft);font-size:.92em;max-width:28em}
+  .bottom-cta .btn{min-height:54px;font-size:1em}
+
+  .site-footer{
+    margin-top:clamp(30px,7vw,52px);
+    padding:24px 0 40px;border-top:1px solid var(--line);
+    color:var(--mute);font-size:.8em;text-align:center;
+  }
+  .site-footer .copy{color:var(--soft);font-weight:800}
+  .site-footer .links{margin-top:8px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .site-footer .links a{color:var(--soft);text-decoration:none;font-weight:700}
+  .site-footer .links a:hover{color:var(--cream)}
+
+  /* ── 토스트 ── */
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 20px);
+    background:#fff3e2;color:#2a1b14;
+    padding:13px 20px;border-radius:999px;font-weight:800;font-size:.9em;
+    box-shadow:0 16px 40px rgba(0,0,0,.45);
+    opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;
+    max-width:calc(100vw - 32px);text-align:center;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="숨결컷 전용 그림책 극장 처음으로">
+      <span class="brand-mark" aria-hidden="true">▶</span>
+      <span>
+        <strong>숨결컷 그림책 극장</strong>
+        <small>광고 없는 전편 전용 상영관</small>
+      </span>
+    </a>
+    <a class="head-link" href="../index.html">숨결컷 소개</a>
+  </div>
+</header>
+
+<main id="app" class="wrap" aria-live="polite">
+  <noscript>
+    <p>이 상영관을 보려면 브라우저의 자바스크립트를 켜 주세요.</p>
+  </noscript>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ────────────────────────────────────────────────────────────────────
+   *  숨결컷 전용 그림책 극장 — 전편(full-length) 전용 상영관
+   *
+   *  · 여기에는 **전편만** 넣습니다. 책 한 권 전체를 이은 전편 영화 하나 = 객체 하나.
+   *    20~30초 홍보·샘플 클립은 절대 넣지 않습니다(앱 홈의 "샘플 극장"이 따로 있음).
+   *  · 새 전편이 준비되면 아래 ITEMS 배열에 객체 하나만 그대로 append 하면 끝입니다.
+   *    백엔드 `GET /v1/theater/items` 의 `items[n]` 과 **똑같은 모양**이라
+   *    백엔드 `app/theater.py` 의 THEATER_ITEMS 에 같은 객체를 넣으면 앱에도 바로 뜹니다.
+   *  · QR 코드 주소 규칙(영구): https://tankwaron.github.io/jjokmovie-site/theater/?v=<slug>
+   *  · `full_length: true` 가 아닌 항목은 화면에 그리지 않습니다(실수로 샘플이 섞이는 것을 막는 가드).
+   * ──────────────────────────────────────────────────────────────────── */
+  var ITEMS = [
+    // ── 첫 전편이 준비되면 아래 모양 그대로 한 덩어리만 추가하세요 ──
+    // {
+    //   "slug": "tank-and-ron-01",
+    //   "title": "《탱크와 론》 1권",
+    //   "subtitle": "책 한 권 그대로 이은 전편 영화",
+    //   "category_id": "picture_book",
+    //   "category_label": "그림책",
+    //   "cover_url": "https://tankwaron.github.io/jjokmovie-site/theater/media/tank-and-ron-01/cover.jpg",
+    //   "video_url": "https://tankwaron.github.io/jjokmovie-site/theater/media/tank-and-ron-01/full.mp4",
+    //   "duration_sec": 214.5,
+    //   "duration_label": "3분 34초",
+    //   "chapters": [
+    //     { "title": "표지 · 1쪽", "start_sec": 0 },
+    //     { "title": "2쪽 — 접으면 가까워져요", "start_sec": 28.0 }
+    //   ],
+    //   "published_at": "2027-01-15",
+    //   "full_length": true
+    // }
+  ];
+
+  var QR_BASE = 'https://tankwaron.github.io/jjokmovie-site/theater/';
+  var APP_URL = '../index.html';
+  var app = document.getElementById('app');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  /* ── 도우미 ── */
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'class') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k.indexOf('on') === 0 && typeof v === 'function') node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? '' : String(v));
+      });
+    }
+    (children || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+
+  /** full_length 전편만 통과시키는 가드 */
+  function fullLengthItems() {
+    return ITEMS.filter(function (it) {
+      return it && it.full_length === true && typeof it.slug === 'string' && it.slug &&
+        typeof it.video_url === 'string' && it.video_url.length > 0;
+    });
+  }
+
+  function findBySlug(slug) {
+    var list = fullLengthItems();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].slug === slug) return list[i];
+    }
+    return null;
+  }
+
+  function linkFor(slug) { return QR_BASE + '?v=' + encodeURIComponent(slug); }
+
+  function fmtSec(sec) {
+    var s = Math.max(0, Math.floor(Number(sec) || 0));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function durationLabel(it) {
+    if (it.duration_label) return it.duration_label;
+    var s = Math.floor(Number(it.duration_sec) || 0);
+    if (s <= 0) return '';
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    if (m === 0) return r + '초';
+    return m + '분 ' + (r > 0 ? r + '초' : '');
+  }
+
+  function safeSlug(raw) {
+    return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9\-_]/g, '').slice(0, 64);
+  }
+
+  function querySlug() {
+    try {
+      var v = new URLSearchParams(window.location.search).get('v');
+      return v === null ? '' : safeSlug(v);
+    } catch (e) { return ''; }
+  }
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copyWithToast(text, okMsg) {
+    copyText(text).then(function (ok) {
+      toast(ok ? (okMsg || '링크를 복사했어요') : '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.');
+    });
+  }
+
+  function shareLink(url, title) {
+    if (navigator.share) {
+      navigator.share({ title: title, url: url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyWithToast(url);
+      });
+      return;
+    }
+    copyWithToast(url);
+  }
+
+  function pageUrl(slug) {
+    // 실제 배포 주소 기준 영구 링크. 로컬 미리보기에서도 같은 규칙을 보여 준다.
+    return linkFor(slug);
+  }
+
+  /* ── 공용 조각 ── */
+  function bottomCta() {
+    return el('section', { class: 'bottom-cta' }, [
+      el('p', { text: '우리 아이 사진, 가족 그림책으로도 똑같이 영화를 만들 수 있어요.' }),
+      el('a', { class: 'btn btn-primary', href: APP_URL }, ['우리 아이·그림책 사진으로도 만들기 → 숨결컷'])
+    ]);
+  }
+
+  function footer() {
+    return el('footer', { class: 'site-footer' }, [
+      el('div', { class: 'copy', text: '© 박성우 · 탱크와 론' }),
+      el('div', { class: 'links' }, [
+        el('a', { href: '../index.html', text: '숨결컷 소개' }),
+        el('a', { href: '../privacy.html', text: '개인정보처리방침' }),
+        el('a', { href: './', text: '전체 전편 보기' })
+      ]),
+      el('p', { style: 'margin:10px 0 0', text: '광고 없음 · 추천 알고리즘 없음 · 로그인 없이 바로 재생' })
+    ]);
+  }
+
+  /* ── 화면 ① : 빈 상영관 (전편 0편) ── */
+  function renderShelf(items) {
+    app.innerHTML = '';
+    app.appendChild(el('section', { class: 'hero' }, [
+      el('span', { class: 'eyebrow', text: '🎬 전편 전용 상영관' }),
+      el('h1', { text: '광고 없는 그림책 극장' }),
+      el('p', { class: 'lead', text: '짧은 샘플 대신, 책 한 권 전편만 광고 없이 모아 보는 공간이에요.' })
+    ]));
+
+    if (!items.length) {
+      app.appendChild(el('section', { class: 'empty-card' }, [
+        el('div', { class: 'empty-icon', 'aria-hidden': 'true', text: '🎬' }),
+        el('h2', { text: '첫 전편이 곧 개봉해요' }),
+        el('p', { text: '교보 출판 승인 도서가 나오면 책 한 권 통째로 이은 광고 없는 전편 영상이 이곳에 올라가요.' }),
+        el('div', { class: 'empty-note' }, ['📖 책 속 QR 코드를 찍으면 이 상영관으로 바로 이어져요']),
+        el('div', { class: 'btn-row' }, [
+          el('a', { class: 'btn btn-primary', href: APP_URL }, ['우리 아이·그림책 사진으로도 만들기 → 숨결컷'])
+        ])
+      ]));
+      app.appendChild(footer());
+      return;
+    }
+
+    app.appendChild(el('div', { class: 'shelf-head' }, [
+      el('h2', { text: '지금 볼 수 있는 전편' }),
+      el('span', { text: items.length + '편 · 광고 없음' })
+    ]));
+
+    var grid = el('div', { class: 'grid' });
+    items.forEach(function (it) {
+      var cover = it.cover_url
+        ? el('img', { src: it.cover_url, alt: it.title + ' 표지', loading: 'lazy', decoding: 'async' })
+        : el('div', { class: 'card-cover' });
+      var playHref = './?v=' + encodeURIComponent(it.slug);
+      grid.appendChild(el('article', { class: 'card' }, [
+        el('a', { href: playHref, 'aria-label': it.title + ' 전편 보기', style: 'text-decoration:none' }, [
+          el('div', { class: 'card-cover' }, [
+            cover,
+            el('span', { class: 'badge', text: it.category_label || '그림책' }),
+            durationLabel(it) ? el('span', { class: 'dur', text: durationLabel(it) }) : null
+          ])
+        ]),
+        el('div', { class: 'card-body' }, [
+          el('h3', { text: it.title }),
+          it.subtitle ? el('p', { class: 'sub', text: it.subtitle }) : null,
+          el('div', { class: 'card-actions' }, [
+            el('a', { class: 'btn btn-primary btn-small', href: playHref, text: '▶ 전편 보기' }),
+            el('button', {
+              class: 'btn btn-ghost btn-small', type: 'button', text: '🔗 링크 복사',
+              onclick: function () { copyWithToast(linkFor(it.slug)); }
+            })
+          ])
+        ])
+      ]));
+    });
+    app.appendChild(grid);
+    app.appendChild(bottomCta());
+    app.appendChild(footer());
+  }
+
+  /* ── 화면 ② : ?v=<slug> 가 아직 공개 전일 때 ── */
+  function renderSoon(slug) {
+    app.innerHTML = '';
+    app.appendChild(el('section', { class: 'hero' }, [
+      el('span', { class: 'soon-badge', text: '📖 곧 개봉하는 그림책이에요' }),
+      el('h1', { text: '이 그림책의 전편을 준비하고 있어요' }),
+      el('p', { class: 'lead', text: '책에 인쇄된 QR 코드는 지금 이 주소로 연결돼 있어요. 전편 영상이 공개되면 같은 주소에서 바로 재생돼요. 주소가 바뀌지 않으니 나중에 다시 찍어도 그대로 이어져요.' })
+    ]));
+
+    app.appendChild(el('section', { class: 'empty-card' }, [
+      el('div', { class: 'empty-icon', 'aria-hidden': 'true', text: '🎞️' }),
+      el('h2', { text: '곧 개봉하는 그림책이에요' }),
+      el('p', { text: '교보 출판 승인 도서의 전편 영상이 올라오면, 이 QR 코드를 찍는 순간 광고 없이 책 한 권 전편이 바로 시작돼요.' }),
+      el('div', {}, [el('span', { class: 'slug-chip', text: '도서 코드 · ' + slug })]),
+      el('div', { class: 'btn-row' }, [
+        el('a', { class: 'btn btn-primary', href: './' }, ['전체 상영관 보기']),
+        el('a', { class: 'btn btn-ghost', href: APP_URL }, ['숨결컷 소개 보기'])
+      ])
+    ]));
+    app.appendChild(bottomCta());
+    app.appendChild(footer());
+  }
+
+  /* ── 화면 ③ : 전편 상영관 ?v=<slug> ── */
+  function renderTheater(item, items) {
+    app.innerHTML = '';
+    var currentSlug = item.slug;
+
+    var top = el('div', { class: 'theater-head' }, [
+      el('a', { class: 'back-link', href: './' }, ['← 전체 전편 상영관']),
+      el('button', {
+        class: 'btn btn-ghost btn-small', type: 'button', text: '🔗 링크 복사',
+        onclick: function () { copyWithToast(pageUrl(currentSlug)); }
+      })
+    ]);
+    app.appendChild(top);
+
+    var video = el('video', {
+      id: 'player',
+      controls: true,
+      playsinline: true,
+      preload: 'metadata',
+      poster: item.cover_url || null,
+      'aria-label': item.title + ' 전편 영상'
+    });
+    video.setAttribute('controlsList', 'nodownload');
+    video.appendChild(document.createTextNode('이 브라우저는 영상 재생을 지원하지 않아요.'));
+    var source = el('source', { src: item.video_url, type: 'video/mp4' });
+    video.appendChild(source);
+    // iOS 사파리 등에서 source 없이 바로 재생되도록 src 도 함께 지정
+    video.src = item.video_url;
+
+    app.appendChild(el('section', { class: 'stage', 'aria-label': '전편 영상' }, [video]));
+    app.appendChild(el('p', { class: 'stage-note', text: '광고와 추천 영상이 없어요. 영상 오른쪽 아래 ⛶ 버튼을 누르면 크게 볼 수 있어요.' }));
+
+    var titleRow = el('div', { class: 'title-row' }, [
+      el('h1', { text: item.title }),
+      el('span', { class: 'pill coral', text: '전체 전편' }),
+      el('span', { class: 'pill', text: item.category_label || '그림책' }),
+      durationLabel(item) ? el('span', { class: 'pill', text: '⏱ ' + durationLabel(item) }) : null
+    ]);
+    app.appendChild(titleRow);
+    if (item.subtitle) app.appendChild(el('p', { class: 'theater-sub', text: item.subtitle }));
+
+    // ── 챕터 바로 가기 ──
+    var chapters = Array.isArray(item.chapters) ? item.chapters.slice() : [];
+    var chapterButtons = [];
+    if (chapters.length) {
+      chapters.sort(function (a, b) { return (Number(a.start_sec) || 0) - (Number(b.start_sec) || 0); });
+      var list = el('div', { class: 'chapters' });
+      chapters.forEach(function (ch, idx) {
+        var start = Number(ch.start_sec) || 0;
+        var btn = el('button', {
+          class: 'chapter', type: 'button', 'data-start': String(start),
+          onclick: function () {
+            try {
+              video.currentTime = start;
+              var p = video.play();
+              if (p && p.catch) p.catch(function () {});
+            } catch (e) {}
+            setActive(idx);
+            if (video.scrollIntoView) video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, [
+          el('span', { class: 'num', text: String(idx + 1) }),
+          el('span', { class: 't', text: ch.title || ((idx + 1) + '번째 장면') }),
+          el('span', { class: 'at', text: fmtSec(start) })
+        ]);
+        chapterButtons.push(btn);
+        list.appendChild(btn);
+      });
+
+      function setActive(n) {
+        chapterButtons.forEach(function (b, i) { b.classList.toggle('active', i === n); });
+      }
+      video.addEventListener('timeupdate', function () {
+        var t = video.currentTime || 0;
+        var active = 0;
+        for (var i = 0; i < chapters.length; i++) {
+          if (t + 0.25 >= (Number(chapters[i].start_sec) || 0)) active = i;
+        }
+        setActive(active);
+      });
+
+      app.appendChild(el('section', { class: 'panel', 'aria-label': '챕터 바로 가기' }, [
+        el('h2', { text: '📖 챕터 · 읽은 곳부터 바로 보기' }),
+        list
+      ]));
+    }
+
+    // ── 링크 복사 · 공유 ──
+    var url = pageUrl(currentSlug);
+    app.appendChild(el('section', { class: 'panel' }, [
+      el('h2', { text: '🔗 이 전편 공유하기' }),
+      el('div', { class: 'share-row' }, [
+        el('button', {
+          class: 'btn btn-ghost btn-small', type: 'button', text: '🔗 링크 복사',
+          onclick: function () { copyWithToast(url); }
+        }),
+        el('button', {
+          class: 'btn btn-ghost btn-small', type: 'button', text: '📤 공유하기',
+          onclick: function () { shareLink(url, item.title + ' — 숨결컷 그림책 극장'); }
+        })
+      ]),
+      el('div', { class: 'url-box', text: url })
+    ]));
+
+    // ── 다른 전편 바로 보기 ──
+    var others = items.filter(function (x) { return x.slug !== currentSlug; });
+    if (others.length) {
+      var listEl = el('div', { class: 'other-list' });
+      others.forEach(function (o) {
+        var href = './?v=' + encodeURIComponent(o.slug);
+        listEl.appendChild(el('a', { class: 'other', href: href }, [
+          o.cover_url ? el('img', { src: o.cover_url, alt: '', loading: 'lazy' }) : el('span', { class: 'other-thumb' }),
+          el('span', { class: 'info' }, [
+            el('strong', { text: o.title }),
+            el('span', { text: (o.category_label || '그림책') + (durationLabel(o) ? ' · ' + durationLabel(o) : '') })
+          ]),
+          el('span', { class: 'go', text: '▶ 보기' })
+        ]));
+      });
+      app.appendChild(el('section', { class: 'panel', 'aria-label': '다른 전편 바로 보기' }, [
+        el('h2', { text: '🎬 다른 전편 바로 보기' }),
+        listEl
+      ]));
+    }
+
+    app.appendChild(bottomCta());
+    app.appendChild(footer());
+  }
+
+  /* ── 시작 ── */
+  function render() {
+    var items = fullLengthItems();
+    var slug = querySlug();
+    if (slug) {
+      var item = findBySlug(slug);
+      if (item) renderTheater(item, items);
+      else renderSoon(slug);
+      return;
+    }
+    renderShelf(items);
+  }
+
+  try {
+    render();
+  } catch (e) {
+    // 어떤 이유로든 빈 화면이 되지 않게 최소 안내만 보여 준다.
+    app.innerHTML = '';
+    app.appendChild(el('section', { class: 'empty-card' }, [
+      el('h2', { text: '숨결컷 그림책 극장' }),
+      el('p', { text: '상영관을 준비하고 있어요. 잠시 뒤 다시 열어 주세요.' }),
+      el('div', { class: 'btn-row' }, [
+        el('a', { class: 'btn btn-primary', href: './' }, ['다시 시도'])
+      ])
+    ]));
+  }
+})();
+</script>
+</body>
+</html>
