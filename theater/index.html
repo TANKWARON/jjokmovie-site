@@ -3,11 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<!-- 외부 퍼가기(iframe) 차단 — 브라우저는 meta CSP 의 frame-ancestors 를 무시한다(HTTP 응답 헤더 전용).
+     GitHub Pages 는 응답 헤더를 붙일 수 없어, 실제 차단은 아래 조기 스크립트와 렌더 가드(프레임 감지)가 맡는다. -->
+<meta http-equiv="Content-Security-Policy" content="frame-ancestors 'none'">
 <meta name="theme-color" content="#17110e">
 <meta name="description" content="숨결컷 전용 그림책 극장 — 광고 없는 전편 전용 상영관. 책 한 권을 통째로 이은 전편 영상만 모아 봅니다.">
 <title>숨결컷 전용 그림책 극장 · 전편 전용 상영관</title>
 <link rel="icon" type="image/png" href="../assets/app_icon_512.png">
+<script>
+  /* 최상위 창이 아니면(iframe 퍼가기) 즉시 프레임 표시 — 본문·재생기를 아예 그리지 않는다. */
+  (function () {
+    try { if (window.top !== window.self) document.documentElement.setAttribute('data-framed', '1'); }
+    catch (e) { document.documentElement.setAttribute('data-framed', '1'); }
+  })();
+</script>
 <style>
   :root{
     --bg:#17110e;
@@ -42,10 +53,13 @@
     word-break:keep-all;
     overflow-wrap:anywhere;
     min-height:100vh;
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
   }
   a{color:inherit}
   button{font:inherit;color:inherit;cursor:pointer}
-  img,video{display:block;max-width:100%}
+  img,video{display:block;max-width:100%;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 
   .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 clamp(16px,5vw,32px)}
 
@@ -218,13 +232,23 @@
   .chapter.active{border-color:var(--coral);background:rgba(238,116,87,.12)}
   .chapter.active .num{background:var(--coral);color:#fff}
 
-  .share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .url-box{
-    margin-top:12px;padding:11px 13px;border-radius:13px;
-    background:rgba(0,0,0,.28);border:1px dashed var(--line-soft);
-    color:var(--soft);font-size:.8em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    overflow-wrap:anywhere;
+  /* ── 퍼가기 차단 안내(프레임 안에서 열렸을 때만) ── */
+  .frame-block{
+    display:none;position:fixed;inset:0;z-index:9999;
+    align-items:center;justify-content:center;padding:24px;text-align:center;
+    background:
+      radial-gradient(900px 520px at 50% -10%, rgba(238,116,87,.18), transparent 62%),
+      linear-gradient(180deg, var(--bg-2), var(--bg) 45%);
+    color:var(--cream);
   }
+  .frame-block .box{
+    max-width:30em;padding:26px 22px;border-radius:24px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .frame-block h1{margin:0 0 10px;font-size:1.28rem;line-height:1.32;font-weight:900}
+  .frame-block p{margin:0;color:var(--soft);font-size:.92em}
+  html[data-framed] body > *:not(.frame-block){display:none !important}
+  html[data-framed] .frame-block{display:flex}
 
   .other-list{display:grid;grid-template-columns:1fr;gap:10px}
   @media (min-width:640px){ .other-list{grid-template-columns:1fr 1fr} }
@@ -271,24 +295,19 @@
   .site-footer .links a{color:var(--soft);text-decoration:none;font-weight:700}
   .site-footer .links a:hover{color:var(--cream)}
 
-  /* ── 토스트 ── */
-  .toast{
-    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
-    transform:translate(-50%, 20px);
-    background:#fff3e2;color:#2a1b14;
-    padding:13px 20px;border-radius:999px;font-weight:800;font-size:.9em;
-    box-shadow:0 16px 40px rgba(0,0,0,.45);
-    opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;
-    max-width:calc(100vw - 32px);text-align:center;z-index:50;
-  }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important}
   }
 </style>
 </head>
 <body>
+
+<div class="frame-block" id="frame-block" role="alert" aria-live="assertive">
+  <div class="box">
+    <h1>🔒 전용 극장에서만 볼 수 있어요</h1>
+    <p>이 그림책 상영관은 다른 화면에 퍼 담을 수 없어요. 책 속 QR 코드를 찍거나 전용 주소로 직접 들어와 주세요.</p>
+  </div>
+</div>
 
 <header class="site-head">
   <div class="wrap">
@@ -308,8 +327,6 @@
     <p>이 상영관을 보려면 브라우저의 자바스크립트를 켜 주세요.</p>
   </noscript>
 </main>
-
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -369,11 +386,33 @@
     // }
   ];
 
-  var QR_BASE = 'https://tankwaron.github.io/jjokmovie-site/theater/';
   var APP_URL = '../index.html';
   var app = document.getElementById('app');
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
+
+  /* ── 전용 극장 잠금 ──
+   *  · 프레임(iframe) 퍼가기 → 최상위 창이 아니면 상영관을 그리지 않고 재생을 끊는다(frame-buster).
+   *  · 공유·링크 복사·다운로드·외부 열기 버튼 없음. 외부로 나가는 스크립트 0개(전부 인라인).
+   *  · 우클릭·드래그 저장·Ctrl+S/U 차단(브라우저 개발도구까지 막는 완전 차단은 정적 웹에서 불가). */
+  var FRAMED = (function () {
+    try { return window.top !== window.self; } catch (e) { return true; }
+  })();
+  if (FRAMED) document.documentElement.setAttribute('data-framed', '1');
+
+  function isFramed() {
+    try {
+      return window.top !== window.self ||
+        document.documentElement.getAttribute('data-framed') === '1';
+    } catch (e) { return true; }
+  }
+
+  function stopPlayback() {
+    var v = document.getElementById('player');
+    if (!v) return;
+    try { v.pause(); } catch (e) {}
+    if (v.getAttribute('src')) {
+      try { v.removeAttribute('src'); v.load(); } catch (e) {}
+    }
+  }
 
   /* ── 도우미 ── */
   function el(tag, attrs, children) {
@@ -411,8 +450,6 @@
     return null;
   }
 
-  function linkFor(slug) { return QR_BASE + '?v=' + encodeURIComponent(slug); }
-
   function fmtSec(sec) {
     var s = Math.max(0, Math.floor(Number(sec) || 0));
     var m = Math.floor(s / 60);
@@ -439,60 +476,6 @@
       var v = new URLSearchParams(window.location.search).get('v');
       return v === null ? '' : safeSlug(v);
     } catch (e) { return ''; }
-  }
-
-  function toast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-
-  function legacyCopy(text) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
-      var ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return !!ok;
-    } catch (e) { return false; }
-  }
-
-  function copyWithToast(text, okMsg) {
-    copyText(text).then(function (ok) {
-      toast(ok ? (okMsg || '링크를 복사했어요') : '링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.');
-    });
-  }
-
-  function shareLink(url, title) {
-    if (navigator.share) {
-      navigator.share({ title: title, url: url }).catch(function (err) {
-        if (err && err.name === 'AbortError') return;
-        copyWithToast(url);
-      });
-      return;
-    }
-    copyWithToast(url);
-  }
-
-  function pageUrl(slug) {
-    // 실제 배포 주소 기준 영구 링크. 로컬 미리보기에서도 같은 규칙을 보여 준다.
-    return linkFor(slug);
   }
 
   /* ── 공용 조각 ── */
@@ -561,11 +544,7 @@
           el('h3', { text: it.title }),
           it.subtitle ? el('p', { class: 'sub', text: it.subtitle }) : null,
           el('div', { class: 'card-actions' }, [
-            el('a', { class: 'btn btn-primary btn-small', href: playHref, text: '▶ 전편 보기' }),
-            el('button', {
-              class: 'btn btn-ghost btn-small', type: 'button', text: '🔗 링크 복사',
-              onclick: function () { copyWithToast(linkFor(it.slug)); }
-            })
+            el('a', { class: 'btn btn-primary btn-small', href: playHref, text: '▶ 전편 보기' })
           ])
         ])
       ]));
@@ -603,14 +582,9 @@
     app.innerHTML = '';
     var currentSlug = item.slug;
 
-    var top = el('div', { class: 'theater-head' }, [
-      el('a', { class: 'back-link', href: './' }, ['← 전체 전편 상영관']),
-      el('button', {
-        class: 'btn btn-ghost btn-small', type: 'button', text: '🔗 링크 복사',
-        onclick: function () { copyWithToast(pageUrl(currentSlug)); }
-      })
-    ]);
-    app.appendChild(top);
+    app.appendChild(el('div', { class: 'theater-head' }, [
+      el('a', { class: 'back-link', href: './' }, ['← 전체 전편 상영관'])
+    ]));
 
     var video = el('video', {
       id: 'player',
@@ -618,9 +592,15 @@
       playsinline: true,
       preload: 'metadata',
       poster: item.cover_url || null,
+      referrerpolicy: 'no-referrer',
+      draggable: 'false',
+      oncontextmenu: 'return false;',
       'aria-label': item.title + ' 전편 영상'
     });
-    video.setAttribute('controlsList', 'nodownload');
+    video.setAttribute('controlsList', 'nodownload noremoteplayback noplaybackrate');
+    video.setAttribute('disablePictureInPicture', '');
+    video.disablePictureInPicture = true;
+    video.setAttribute('disableRemotePlayback', '');
     video.appendChild(document.createTextNode('이 브라우저는 영상 재생을 지원하지 않아요.'));
     var source = el('source', { src: item.video_url, type: 'video/mp4' });
     video.appendChild(source);
@@ -685,23 +665,6 @@
       ]));
     }
 
-    // ── 링크 복사 · 공유 ──
-    var url = pageUrl(currentSlug);
-    app.appendChild(el('section', { class: 'panel' }, [
-      el('h2', { text: '🔗 이 전편 공유하기' }),
-      el('div', { class: 'share-row' }, [
-        el('button', {
-          class: 'btn btn-ghost btn-small', type: 'button', text: '🔗 링크 복사',
-          onclick: function () { copyWithToast(url); }
-        }),
-        el('button', {
-          class: 'btn btn-ghost btn-small', type: 'button', text: '📤 공유하기',
-          onclick: function () { shareLink(url, item.title + ' — 숨결컷 그림책 극장'); }
-        })
-      ]),
-      el('div', { class: 'url-box', text: url })
-    ]));
-
     // ── 다른 전편 바로 보기 ──
     var others = items.filter(function (x) { return x.slug !== currentSlug; });
     if (others.length) {
@@ -727,8 +690,32 @@
     app.appendChild(footer());
   }
 
+  /* ── 저장·퍼가기 방지 (전용 극장 잠금) ── */
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); return false; }, true);
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); return false; }, true);
+  document.addEventListener('selectstart', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'VIDEO' || t.tagName === 'IMG')) e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (!e.ctrlKey && !e.metaKey) return;
+    var k = String(e.key || '').toLowerCase();
+    if (k === 's' || k === 'u') { e.preventDefault(); return false; }
+  }, true);
+
+  /* 프레임 안으로 들어오면 0.5초 안에 재생을 끊고 잠금 안내로 바꾼다. */
+  setInterval(function () {
+    if (isFramed()) {
+      if (document.documentElement.getAttribute('data-framed') !== '1') {
+        document.documentElement.setAttribute('data-framed', '1');
+      }
+      stopPlayback();
+    }
+  }, 500);
+
   /* ── 시작 ── */
   function render() {
+    if (isFramed()) return;
     var items = fullLengthItems();
     var slug = querySlug();
     if (slug) {

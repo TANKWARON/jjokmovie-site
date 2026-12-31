@@ -1,0 +1,4 @@
+# 숨결컷 (jjokmovie-site) — 검색엔진 크롤링 규칙
+# 전용 그림책 극장(/theater/)은 검색에 나오지 않는 비공개 상영관이다.
+User-agent: *
+Disallow: /theater/
